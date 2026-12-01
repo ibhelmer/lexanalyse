@@ -1,0 +1,1 @@
+This is a short English example text. It demonstrates how letters can be counted and compared across different documents and languages.
