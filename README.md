@@ -8,13 +8,15 @@ Copyright 2026 Ib Helmer Nielsen. Licensed under Apache-2.0; see LICENSE and NOT
 
 Download the LexAnalyse-Windows-x64 artifact from a successful run of the [Windows executable workflow](https://github.com/ibhelmer/lexanalyse/actions/workflows/windows-build.yml). GitHub may require sign-in for artifact downloads. Extract the ZIP before running the executable. No Python installation or IDE is required on the target computer.
 
-From PowerShell in the extracted directory:
+Double-click LexAnalyse.exe to open the desktop interface. Choose a document, encoding and analysis mode, optionally select reference corpora, then click Analyze. Use the Frequency table, Frequency chart and Language comparison tabs to inspect results. Export CSV saves the observed counts. The built-in example references are demonstration texts, not authoritative language profiles.
 
-    .\LexAnalyse.exe --help
-    .\LexAnalyse.exe examples/danish.txt --plot
-    .\LexAnalyse.exe document.pdf --reference examples/english.txt --plot
+For automation, use LexAnalyse-cli.exe from PowerShell in the extracted directory:
 
-The executable is a console application; provide arguments in a terminal rather than double-clicking it. It is not digitally signed and Windows may display a reputation warning. Verify its origin before running it.
+    .\LexAnalyse-cli.exe --help
+    .\LexAnalyse-cli.exe examples/danish.txt --plot
+    .\LexAnalyse-cli.exe document.pdf --reference examples/english.txt --plot
+
+The GUI executable opens a desktop window; the CLI executable accepts terminal arguments. It is not digitally signed and Windows may display a reputation warning. Verify its origin before running it.
 
 ### Build the executable locally
 
@@ -22,7 +24,7 @@ On Windows x64, install Python 3.12, clone the repository, create and activate a
 
     powershell -ExecutionPolicy Bypass -File .\build-windows.ps1
 
-The script installs build dependencies, runs unit tests, packages the application using PyInstaller, and smoke-tests the executable. The output is dist/LexAnalyse.exe. Distribute LICENSE and NOTICE alongside it, including applicable third-party license notices for bundled dependencies when redistributing. Windows builds must be produced on Windows. The executable bundles Python and dependencies rather than translating all Python code to native machine code.
+The script installs build dependencies, runs unit tests, packages the application using PyInstaller, and smoke-tests the executable. The outputs are dist/LexAnalyse.exe (GUI) and dist/LexAnalyse-cli.exe (CLI). Distribute LICENSE and NOTICE alongside it, including applicable third-party license notices for bundled dependencies when redistributing. Windows builds must be produced on Windows. The executable bundles Python and dependencies rather than translating all Python code to native machine code.
 
 ## Installation
 
@@ -50,6 +52,14 @@ Use python3 instead of python where required. On Debian/Ubuntu, install python3-
 
 ## Usage
 
+Start the GUI with:
+
+    python gui.py
+
+Tkinter is included in typical Windows/macOS Python installations. On Debian/Ubuntu, install python3-tk for the GUI. A desktop session is required.
+
+For command-line usage:
+
     python main.py examples/danish.txt --plot
     python main.py document.pdf --reference examples/english.txt --reference examples/danish.txt --plot
     python main.py page.html --mode symbols --csv frequencies.csv
@@ -74,6 +84,7 @@ CSV export includes every observed character, its Unicode code point, count and 
 
 ## Structure
 
+- gui.py: desktop interface using Tkinter and Matplotlib
 - main.py: CLI, reporting, plotting and CSV export
 - readers.py: document extraction and character decoding
 - analysis.py: Unicode normalization, frequency calculations and comparison
