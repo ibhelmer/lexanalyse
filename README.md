@@ -4,6 +4,26 @@ A Python 3.10+ character frequency analysis tool for linguistics, text statistic
 
 Copyright 2026 Ib Helmer Nielsen. Licensed under Apache-2.0; see LICENSE and NOTICE.
 
+## Windows standalone executable
+
+Download the LexAnalyse-Windows-x64 artifact from a successful run of the [Windows executable workflow](https://github.com/ibhelmer/lexanalyse/actions/workflows/windows-build.yml). GitHub may require sign-in for artifact downloads. Extract the ZIP before running the executable. No Python installation or IDE is required on the target computer.
+
+From PowerShell in the extracted directory:
+
+    .\LexAnalyse.exe --help
+    .\LexAnalyse.exe examples/danish.txt --plot
+    .\LexAnalyse.exe document.pdf --reference examples/english.txt --plot
+
+The executable is a console application; provide arguments in a terminal rather than double-clicking it. It is not digitally signed and Windows may display a reputation warning. Verify its origin before running it.
+
+### Build the executable locally
+
+On Windows x64, install Python 3.12, clone the repository, create and activate a virtual environment as described below, and run:
+
+    powershell -ExecutionPolicy Bypass -File .\build-windows.ps1
+
+The script installs build dependencies, runs unit tests, packages the application using PyInstaller, and smoke-tests the executable. The output is dist/LexAnalyse.exe. Distribute LICENSE and NOTICE alongside it, including applicable third-party license notices for bundled dependencies when redistributing. Windows builds must be produced on Windows. The executable bundles Python and dependencies rather than translating all Python code to native machine code.
+
 ## Installation
 
 Clone the repository using Git and create an isolated Python environment:

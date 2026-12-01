@@ -1,0 +1,32 @@
+# Copyright 2026 Ib Helmer Nielsen
+# SPDX-License-Identifier: Apache-2.0
+name: Windows executable
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Build and test executable
+        shell: pwsh
+        run: ./build-windows.ps1
+      - name: Package executable and documentation
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force package
+          Copy-Item dist/LexAnalyse.exe, LICENSE, NOTICE, README.md -Destination package
+          Copy-Item examples -Destination package -Recurse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LexAnalyse-Windows-x64
+          path: package/
+          if-no-files-found: error
