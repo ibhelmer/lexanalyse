@@ -6,17 +6,27 @@ Copyright 2026 Ib Helmer Nielsen. Licensed under Apache-2.0; see LICENSE and NOT
 
 ## Installation
 
-Clone the repository and open it in PyCharm:
+Clone the repository using Git and create an isolated Python environment:
 
     git clone https://github.com/ibhelmer/lexanalyse.git
     cd lexanalyse
     python -m venv .venv
 
-Select the .venv interpreter in PyCharm and install dependencies in its terminal:
+Activate the virtual environment before installing dependencies.
+
+Linux/macOS:
+
+    source .venv/bin/activate
+
+Windows PowerShell:
+
+    .\.venv\Scripts\Activate.ps1
+
+Install dependencies:
 
     python -m pip install -r requirements.txt
 
-On Linux/macOS, activate manually with source .venv/bin/activate; on Windows PowerShell use .venv\Scripts\Activate.ps1. Use python3 instead of python where required.
+Use python3 instead of python where required. On Debian/Ubuntu, install python3-venv if the venv module is unavailable. No IDE is required.
 
 ## Usage
 
@@ -26,7 +36,7 @@ On Linux/macOS, activate manually with source .venv/bin/activate; on Windows Pow
     python main.py legacy.txt --encoding cp1252
     python main.py examples/german.txt --case-sensitive --top 20
 
-In PyCharm, create a Python run configuration for main.py and enter the file path and options in Parameters. Set the working directory to the project root.
+Run the commands from the project root in any terminal. Any editor or IDE may be used for development; select the virtual environment interpreter if applicable.
 
 ## Supported inputs
 
